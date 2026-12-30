@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux chmod Calculator — Free Interactive Permission Tool</title>
+  <meta name="description" content="Free interactive Linux chmod calculator. Toggle Owner, Group, and Public read/write/execute bits to get octal (755), symbolic (rwxr-xr-x), and copy-paste commands.">
+  <meta property="og:title" content="Linux chmod Calculator — Interactive Tool">
+  <meta property="og:description" content="Toggle r/w/x bits and copy exact chmod commands instantly. No ads, no tracking.">
+  <meta property="og:type" content="website">
+  <style>
+    :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#1d4ed8; --accent-hover:#1e40af; --accent-soft:#eff6ff; --code-bg:#0f172a; --radius:12px; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .container { max-width:820px; margin:0 auto; padding:0 1.25rem; }
+    nav { background:var(--surface); border-bottom:1px solid var(--border); padding:0.9rem 0; }
+    nav .container { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    nav a { color:var(--accent); text-decoration:none; font-weight:600; font-size:0.925rem; }
+    .nav-cta { background:var(--accent); color:#fff !important; padding:0.45rem 0.9rem; border-radius:6px; font-size:0.875rem; }
+    main { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); margin:2rem auto; padding:2rem; }
+    @media (max-width:600px) { main { padding:1.25rem; margin:1rem auto; } }
+    h1 { font-size:clamp(1.7rem,4vw,2.2rem); margin:0 0 0.4rem; letter-spacing:-0.02em; }
+    .lead { color:var(--muted); margin:0 0 1.5rem; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; margin:1.25rem 0; }
+    .perm-card { border:1px solid var(--border); border-radius:10px; padding:1rem; background:#f8fafc; }
+    .perm-card h3 { margin:0 0 0.75rem; font-size:1rem; color:var(--accent); }
+    .perm-card label { display:flex; align-items:center; gap:0.5rem; margin:0.45rem 0; cursor:pointer; font-size:0.95rem; }
+    .presets { display:flex; flex-wrap:wrap; gap:0.5rem; margin:1rem 0 1.5rem; }
+    .preset-btn { background:#fff; border:1px solid var(--border); border-radius:6px; padding:0.4rem 0.75rem; cursor:pointer; font-weight:600; font-size:0.875rem; color:var(--text); }
+    .preset-btn:hover { background:var(--accent-soft); border-color:#93c5fd; }
+    .outputs { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:0.75rem; margin-bottom:1rem; }
+    .out-box { background:var(--accent-soft); border:1px solid #bfdbfe; border-radius:8px; padding:0.85rem 1rem; text-align:center; }
+    .out-label { font-size:0.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+    .out-val { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:1.45rem; font-weight:700; color:var(--text); }
+    .cmd-bar { display:flex; gap:0.5rem; align-items:center; background:var(--code-bg); color:#f8fafc; padding:0.85rem 1rem; border-radius:8px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.95rem; flex-wrap:wrap; }
+    .cmd-bar input { background:none; border:none; color:#f8fafc; font-family:inherit; font-size:0.95rem; flex:1; min-width:160px; outline:none; }
+    .copy-btn { background:var(--accent); color:#fff; border:none; padding:0.45rem 0.9rem; border-radius:6px; font-weight:600; cursor:pointer; }
+    .copy-btn:hover { background:var(--accent-hover); }
+    .cta-box { margin:0 auto 3rem; background:var(--accent-soft); border:1px solid #bfdbfe; border-radius:var(--radius); padding:2rem; text-align:center; }
+    .cta-box h2 { margin:0 0 0.5rem; font-size:1.35rem; }
+    .cta-box p { color:var(--muted); max-width:540px; margin:0 auto 1.25rem; }
+    .btn { display:inline-block; background:var(--accent); color:#fff; font-weight:600; padding:0.8rem 1.45rem; border-radius:8px; text-decoration:none; }
+    footer { text-align:center; color:var(--muted); font-size:0.875rem; padding-bottom:2.5rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="index.html">← Back to CS Hub</a>
+      <a class="nav-cta" href="https://pablomober.gumroad.com/l/wamgtl">All 4 Packs — $19</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <main>
+      <h1>Linux <code>chmod</code> Calculator</h1>
+      <p class="lead">Toggle permissions below or pick a safe preset. Instant octal, symbolic, and copy-paste command.</p>
+
+      <div class="presets">
+        <button class="preset-btn" onclick="applyMode('644')">644 (Files)</button>
+        <button class="preset-btn" onclick="applyMode('755')">755 (Scripts / Dirs)</button>
+        <button class="preset-btn" onclick="applyMode('600')">600 (SSH Keys / .env)</button>
+        <button class="preset-btn" onclick="applyMode('700')">700 (Private Dir)</button>
+        <button class="preset-btn" onclick="applyMode('444')">444 (Read-Only)</button>
+      </div>
+
+      <div class="grid-3">
+        <div class="perm-card">
+          <h3>Owner (u)</h3>
+          <label><input type="checkbox" id="u-r" value="4" checked> Read (4)</label>
+          <label><input type="checkbox" id="u-w" value="2" checked> Write (2)</label>
+          <label><input type="checkbox" id="u-x" value="1" checked> Execute (1)</label>
+        </div>
+        <div class="perm-card">
+          <h3>Group (g)</h3>
+          <label><input type="checkbox" id="g-r" value="4" checked> Read (4)</label>
+          <label><input type="checkbox" id="g-w" value="2"> Write (2)</label>
+          <label><input type="checkbox" id="g-x" value="1" checked> Execute (1)</label>
+        </div>
+        <div class="perm-card">
+          <h3>Others (o)</h3>
+          <label><input type="checkbox" id="o-r" value="4" checked> Read (4)</label>
+          <label><input type="checkbox" id="o-w" value="2"> Write (2)</label>
+          <label><input type="checkbox" id="o-x" value="1" checked> Execute (1)</label>
+        </div>
+      </div>
+
+      <div class="outputs">
+        <div class="out-box">
+          <div class="out-label">Octal</div>
+          <div class="out-val" id="octal-out">755</div>
+        </div>
+        <div class="out-box">
+          <div class="out-label">Symbolic</div>
+          <div class="out-val" id="sym-out">rwxr-xr-x</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:0.5rem;font-size:0.875rem;color:#475569;">
+        Target filename: <input id="fname" value="script.sh" style="padding:0.25rem 0.5rem;border:1px solid #cbd5e1;border-radius:4px;font-family:monospace;">
+        <label style="margin-left:0.75rem;cursor:pointer;"><input type="checkbox" id="rec"> Recursive (<code>-R</code>)</label>
+      </div>
+      <div class="cmd-bar">
+        <input id="cmd-out" readonly value="chmod 755 script.sh">
+        <button class="copy-btn" onclick="copyCmd()" id="copy-btn">Copy</button>
+      </div>
+    </main>
+
+    <div class="cta-box">
+      <h2>Want the complete Linux, Git, SQL &amp; Big-O reference pack?</h2>
+      <p>Grab all 4 printable PDF packs &amp; Notion/Sheets templates together in the Complete Bundle for $19 — or read the <a href="linux-permissions-guide.html">free permissions guide</a>.</p>
+      <a class="btn" href="https://pablomober.gumroad.com/l/wamgtl">Get All 4 Packs — $19</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p><a href="index.html" style="color:inherit;">Home</a> · <a href="big-o-quiz.html" style="color:inherit;">Big-O Quiz</a> · <a href="cron-builder.html" style="color:inherit;">Cron Builder</a> · <a href="linux-permissions-guide.html" style="color:inherit;">Permissions Guide</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const groups = ['u', 'g', 'o'];
+    const bits = ['r', 'w', 'x'];
+    function update() {
+      let oct = '', sym = '';
+      for (const g of groups) {
+        let sum = 0;
+        for (const b of bits) {
+          const el = document.getElementById(`${g}-${b}`);
+          if (el.checked) { sum += Number(el.value); sym += b; }
+          else sym += '-';
+        }
+        oct += sum;
+      }
+      document.getElementById('octal-out').textContent = oct;
+      document.getElementById('sym-out').textContent = sym;
+      const rec = document.getElementById('rec').checked ? '-R ' : '';
+      const fname = document.getElementById('fname').value.trim() || 'file';
+      document.getElementById('cmd-out').value = `chmod ${rec}${oct} ${fname}`;
+    }
+    function applyMode(mode) {
+      groups.forEach((g, idx) => {
+        const val = Number(mode[idx]);
+        document.getElementById(`${g}-r`).checked = (val & 4) !== 0;
+        document.getElementById(`${g}-w`).checked = (val & 2) !== 0;
+        document.getElementById(`${g}-x`).checked = (val & 1) !== 0;
+      });
+      update();
+    }
+    function copyCmd() {
+      const val = document.getElementById('cmd-out').value;
+      navigator.clipboard?.writeText(val);
+      const btn = document.getElementById('copy-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 1200);
+    }
+    document.querySelectorAll('input').forEach(el => el.addEventListener('change', update));
+    document.getElementById('fname').addEventListener('input', update);
+    update();
+  </script>
+</body>
+</html>

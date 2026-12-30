@@ -1,24 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://papagall01.github.io/cs-cheatsheets/</loc>
-  </url>
-  <url>
-    <loc>https://papagall01.github.io/cs-cheatsheets/git-cheat-sheet.html</loc>
-  </url>
-  <url>
-    <loc>https://papagall01.github.io/cs-cheatsheets/sql-joins-explained.html</loc>
-  </url>
-  <url>
-    <loc>https://papagall01.github.io/cs-cheatsheets/linux-permissions-guide.html</loc>
-  </url>
-  <url>
-    <loc>https://papagall01.github.io/cs-cheatsheets/big-o-cheatsheet.html</loc>
-  </url>
-  <url>
-    <loc>https://papagall01.github.io/cs-cheatsheets/http-status-codes-rest.html</loc>
-  </url>
-  <url>
-    <loc>https://papagall01.github.io/cs-cheatsheets/cs-internship-resume-checklist.html</loc>
-  </url>
+  <url><loc>https://papagall01.github.io/cs-cheatsheets/</loc></url>
+  <url><loc>https://papagall01.github.io/cs-cheatsheets/git-cheat-sheet.html</loc></url>
+  <url><loc>https://papagall01.github.io/cs-cheatsheets/sql-joins-explained.html</loc></url>
+  <url><loc>https://papagall01.github.io/cs-cheatsheets/linux-permissions-guide.html</loc></url>
+  <url><loc>https://papagall01.github.io/cs-cheatsheets/big-o-cheatsheet.html</loc></url>
+  <url><loc>https://papagall01.github.io/cs-cheatsheets/http-status-codes-rest.html</loc></url>
+  <url><loc>https://papagall01.github.io/cs-cheatsheets/cs-internship-resume-checklist.html</loc></url>
+  <url><loc>https://papagall01.github.io/cs-cheatsheets/chmod-calculator.html</loc></url>
+  <url><loc>https://papagall01.github.io/cs-cheatsheets/big-o-quiz.html</loc></url>
+  <url><loc>https://papagall01.github.io/cs-cheatsheets/cron-builder.html</loc></url>
+  <url><loc>https://papagall01.github.io/cs-cheatsheets/es-index.html</loc></url>
 </urlset>
