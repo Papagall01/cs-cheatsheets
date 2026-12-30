@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON Formatter &amp; Validator — Free Client-Side Dev Tool</title>
+  <meta name="description" content="Format, validate, and minify JSON right in your browser. Zero uploads, zero ads, instant syntax error feedback.">
+  <meta property="og:title" content="JSON Formatter &amp; Validator">
+  <meta property="og:description" content="Pretty-print, minify, and validate JSON locally in your browser.">
+  <meta property="og:type" content="website">
+  <style>
+    :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#1d4ed8; --accent-soft:#eff6ff; --radius:12px; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .container { max-width:900px; margin:0 auto; padding:0 1.25rem; }
+    nav { background:var(--surface); border-bottom:1px solid var(--border); padding:0.9rem 0; }
+    nav .container { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    nav a { color:var(--accent); text-decoration:none; font-weight:600; font-size:0.925rem; }
+    .nav-cta { background:var(--accent); color:#fff !important; padding:0.45rem 0.9rem; border-radius:6px; font-size:0.875rem; }
+    main { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); margin:2rem auto; padding:2rem; }
+    @media (max-width:600px) { main { padding:1.25rem; margin:1rem auto; } }
+    h1 { font-size:clamp(1.7rem,4vw,2.2rem); margin:0 0 0.4rem; }
+    .lead { color:var(--muted); margin:0 0 1.25rem; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem; }
+    .tbtn { background:#fff; border:1px solid var(--border); border-radius:6px; padding:0.45rem 0.85rem; font-weight:600; cursor:pointer; font-size:0.875rem; }
+    .tbtn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+    textarea { width:100%; min-height:240px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.9rem; padding:0.9rem; border:1px solid #cbd5e1; border-radius:8px; resize:vertical; }
+    .status { margin-top:0.75rem; padding:0.65rem 0.9rem; border-radius:8px; font-size:0.9rem; font-weight:600; display:none; }
+    .status.ok { display:block; background:#dcfce7; color:#166534; }
+    .status.err { display:block; background:#fee2e2; color:#991b1b; }
+    .cta-box { margin:0 auto 3rem; background:var(--accent-soft); border:1px solid #bfdbfe; border-radius:var(--radius); padding:2rem; text-align:center; }
+    .btn { display:inline-block; background:var(--accent); color:#fff; font-weight:600; padding:0.8rem 1.45rem; border-radius:8px; text-decoration:none; }
+    footer { text-align:center; color:var(--muted); font-size:0.875rem; padding-bottom:2.5rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="index.html">← Back to CS Hub</a>
+      <a class="nav-cta" href="https://pablomober.gumroad.com/l/hygzdp">Backend Guide — $9+</a>
+    </div>
+  </nav>
+  <div class="container">
+    <main>
+      <h1>JSON Formatter &amp; Validator</h1>
+      <p class="lead">Runs 100% locally in your browser — your API payloads never leave your machine.</p>
+      <div class="toolbar">
+        <button class="tbtn primary" onclick="fmt(2)">Format (2 spaces)</button>
+        <button class="tbtn" onclick="fmt(4)">Format (4 spaces)</button>
+        <button class="tbtn" onclick="fmt(0)">Minify</button>
+        <button class="tbtn" onclick="copyJson()" id="copy-btn">Copy</button>
+        <button class="tbtn" onclick="sample()">Sample</button>
+      </div>
+      <textarea id="in">{"name":"CS Hub","tools":["chmod","big-o-quiz","cron","regex","json"],"free":true,"count":5}</textarea>
+      <div class="status" id="status"></div>
+    </main>
+    <div class="cta-box">
+      <h2 style="margin:0 0 0.5rem;">Building REST APIs &amp; backend services?</h2>
+      <p style="color:#475569;max-width:540px;margin:0 auto 1.25rem;">Grab <strong>System Design &amp; Backend Basics</strong> (HTTP/REST, DB indexes, caching, auth/security, Docker/CI, URL Shortener &amp; Rate Limiter) or all 4 packs together.</p>
+      <a class="btn" href="https://pablomober.gumroad.com/l/wamgtl">Get All 4 Packs — $19</a>
+    </div>
+  </div>
+  <footer><div class="container"><p><a href="index.html" style="color:inherit;">Home</a> · <a href="regex-tester.html" style="color:inherit;">Regex Tester</a> · <a href="http-status-codes-rest.html" style="color:inherit;">HTTP &amp; REST</a> · <a href="cron-builder.html" style="color:inherit;">Cron</a></p></div></footer>
+  <script>
+    function showStatus(ok, msg) {
+      const s = document.getElementById('status');
+      s.className = 'status ' + (ok ? 'ok' : 'err');
+      s.textContent = msg;
+    }
+    function fmt(indent) {
+      const el = document.getElementById('in');
+      try {
+        const obj = JSON.parse(el.value);
+        el.value = indent ? JSON.stringify(obj, null, indent) : JSON.stringify(obj);
+        showStatus(true, indent ? `Valid JSON — formatted (${indent} spaces).` : 'Valid JSON — minified.');
+      } catch (e) {
+        showStatus(false, 'Invalid JSON: ' + e.message);
+      }
+    }
+    function copyJson() {
+      navigator.clipboard?.writeText(document.getElementById('in').value);
+      const b = document.getElementById('copy-btn');
+      b.textContent = 'Copied!';
+      setTimeout(() => b.textContent = 'Copy', 1200);
+    }
+    function sample() {
+      document.getElementById('in').value = '{"error":{"code":"VALIDATION_ERROR","message":"Email is invalid","field":"email"}}';
+      fmt(2);
+    }
+  </script>
+</body>
+</html>

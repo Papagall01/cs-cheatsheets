@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Regex Tester &amp; Match Highlighter — Free Interactive Dev Tool</title>
+  <meta name="description" content="Free live JavaScript regex tester with match highlighting, flag toggles (g, i, m), match count, and common presets for email, URL, IPv4, and ISO dates.">
+  <meta property="og:title" content="Live Regex Tester &amp; Highlighter">
+  <meta property="og:description" content="Test regular expressions in real time with presets and highlighted matches.">
+  <meta property="og:type" content="website">
+  <style>
+    :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#1d4ed8; --accent-soft:#eff6ff; --radius:12px; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .container { max-width:860px; margin:0 auto; padding:0 1.25rem; }
+    nav { background:var(--surface); border-bottom:1px solid var(--border); padding:0.9rem 0; }
+    nav .container { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    nav a { color:var(--accent); text-decoration:none; font-weight:600; font-size:0.925rem; }
+    .nav-cta { background:var(--accent); color:#fff !important; padding:0.45rem 0.9rem; border-radius:6px; font-size:0.875rem; }
+    main { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); margin:2rem auto; padding:2rem; }
+    @media (max-width:600px) { main { padding:1.25rem; margin:1rem auto; } }
+    h1 { font-size:clamp(1.7rem,4vw,2.2rem); margin:0 0 0.4rem; }
+    .lead { color:var(--muted); margin:0 0 1.25rem; }
+    .presets { display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem; }
+    .preset-btn { background:#fff; border:1px solid var(--border); border-radius:6px; padding:0.35rem 0.7rem; cursor:pointer; font-weight:600; font-size:0.85rem; }
+    .preset-btn:hover { background:var(--accent-soft); border-color:#93c5fd; }
+    .row { display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center; margin-bottom:1rem; }
+    input[type=text], textarea { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.95rem; border:1px solid #cbd5e1; border-radius:8px; padding:0.65rem 0.85rem; }
+    #pat { flex:1; min-width:220px; }
+    #txt { width:100%; min-height:120px; resize:vertical; }
+    .flags label { margin-right:0.6rem; font-family:monospace; font-weight:600; cursor:pointer; }
+    .err { color:#b91c1c; background:#fee2e2; padding:0.6rem 0.85rem; border-radius:8px; margin-bottom:1rem; display:none; font-size:0.9rem; }
+    .highlight-box { background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:0.9rem; min-height:90px; white-space:pre-wrap; word-break:break-word; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.92rem; }
+    mark { background:#bfdbfe; color:#0f172a; padding:0.05rem 0.15rem; border-radius:3px; }
+    .meta { font-size:0.875rem; font-weight:600; color:var(--accent); margin:0.75rem 0 0.4rem; }
+    .cta-box { margin:0 auto 3rem; background:var(--accent-soft); border:1px solid #bfdbfe; border-radius:var(--radius); padding:2rem; text-align:center; }
+    .btn { display:inline-block; background:var(--accent); color:#fff; font-weight:600; padding:0.8rem 1.45rem; border-radius:8px; text-decoration:none; }
+    footer { text-align:center; color:var(--muted); font-size:0.875rem; padding-bottom:2.5rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="index.html">← Back to CS Hub</a>
+      <a class="nav-cta" href="https://pablomober.gumroad.com/l/wamgtl">All 4 Packs — $19</a>
+    </div>
+  </nav>
+  <div class="container">
+    <main>
+      <h1>Live Regex Tester</h1>
+      <p class="lead">Test regular expressions directly in your browser with instant match highlighting.</p>
+      <div class="presets">
+        <button class="preset-btn" onclick="preset('email')">Email</button>
+        <button class="preset-btn" onclick="preset('url')">URL</button>
+        <button class="preset-btn" onclick="preset('ipv4')">IPv4</button>
+        <button class="preset-btn" onclick="preset('date')">ISO Date</button>
+      </div>
+      <div class="row">
+        <input id="pat" type="text" value="[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}" placeholder="Regex pattern (without slashes)">
+        <div class="flags">
+          <label><input type="checkbox" id="fg" checked>g</label>
+          <label><input type="checkbox" id="fi" checked>i</label>
+          <label><input type="checkbox" id="fm">m</label>
+        </div>
+      </div>
+      <div class="err" id="err"></div>
+      <label style="font-size:0.875rem;font-weight:600;color:#475569;display:block;margin-bottom:0.3rem;">Test string</label>
+      <textarea id="txt">Contact ana@example.com or dev-team@cs-hub.org on 2026-12-30. Visit https://papagall01.github.io/cs-cheatsheets/ from 192.168.1.10.</textarea>
+      <div class="meta" id="count">Matches: 0</div>
+      <div class="highlight-box" id="out"></div>
+    </main>
+    <div class="cta-box">
+      <h2 style="margin:0 0 0.5rem;">Want more CS &amp; backend shortcuts?</h2>
+      <p style="color:#475569;max-width:540px;margin:0 auto 1.25rem;">Grab the <strong>Complete Bundle</strong> (Git, SQL, Linux, Big-O, Interview Guide, Notion/Sheets Templates, and Backend Basics) or our <strong>100 Anki Flashcards</strong>.</p>
+      <a class="btn" href="https://pablomober.gumroad.com/l/wamgtl">Get All 4 Packs — $19</a>
+    </div>
+  </div>
+  <footer><div class="container"><p><a href="index.html" style="color:inherit;">Home</a> · <a href="json-formatter.html" style="color:inherit;">JSON Formatter</a> · <a href="chmod-calculator.html" style="color:inherit;">chmod</a> · <a href="cron-builder.html" style="color:inherit;">Cron</a></p></div></footer>
+  <script>
+    const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const presets = {
+      email: '[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}',
+      url: 'https?:\\/\\/[^\\s]+',
+      ipv4: '\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b',
+      date: '\\b\\d{4}-\\d{2}-\\d{2}\\b'
+    };
+    function preset(k) { document.getElementById('pat').value = presets[k]; run(); }
+    function run() {
+      const p = document.getElementById('pat').value;
+      const t = document.getElementById('txt').value;
+      const flags = (document.getElementById('fg').checked?'g':'') + (document.getElementById('fi').checked?'i':'') + (document.getElementById('fm').checked?'m':'');
+      const err = document.getElementById('err');
+      const out = document.getElementById('out');
+      const countEl = document.getElementById('count');
+      if (!p) { err.style.display='none'; out.innerHTML=esc(t); countEl.textContent='Matches: 0'; return; }
+      let re;
+      try { re = new RegExp(p, flags); err.style.display='none'; }
+      catch (e) { err.textContent = e.message; err.style.display='block'; out.innerHTML=esc(t); countEl.textContent='Matches: 0'; return; }
+      if (!flags.includes('g')) {
+        const m = re.exec(t);
+        if (!m || m[0]==='') { out.innerHTML=esc(t); countEl.textContent=m?'Matches: 1 (empty)':'Matches: 0'; return; }
+        out.innerHTML = esc(t.slice(0,m.index)) + '<mark>' + esc(m[0]) + '</mark>' + esc(t.slice(m.index+m[0].length));
+        countEl.textContent = 'Matches: 1';
+        return;
+      }
+      let html='', last=0, count=0, m;
+      while ((m = re.exec(t)) !== null) {
+        if (m[0]==='') { re.lastIndex++; continue; }
+        html += esc(t.slice(last, m.index)) + '<mark>' + esc(m[0]) + '</mark>';
+        last = m.index + m[0].length;
+        count++;
+        if (count > 500) break;
+      }
+      html += esc(t.slice(last));
+      out.innerHTML = html;
+      countEl.textContent = `Matches: ${count}`;
+    }
+    ['pat','txt','fg','fi','fm'].forEach(id => document.getElementById(id).addEventListener('input', run));
+    run();
+  </script>
+</body>
+</html>
