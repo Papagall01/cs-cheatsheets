@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://papagall01.github.io/cs-cheatsheets/sitemap.xml
