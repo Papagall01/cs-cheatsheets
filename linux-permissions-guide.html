@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux chmod &amp; chown Permissions Guide — Free CS Cheat Sheet</title>
+  <meta name="description" content="A clear, free guide to Linux file permissions (r=4, w=2, x=1), chmod octal and symbolic notation, common modes like 755/644/600, and chown.">
+  <meta property="og:title" content="Linux chmod &amp; chown Permissions Guide">
+  <meta property="og:description" content="Understand Linux permissions in 2 minutes: octal math, common modes, and safe ownership commands.">
+  <meta property="og:type" content="article">
+  <style>
+    :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#1d4ed8; --accent-hover:#1e40af; --accent-soft:#eff6ff; --code-bg:#f1f5f9; --radius:12px; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased; }
+    .container { max-width:820px; margin:0 auto; padding:0 1.25rem; }
+    nav { background:var(--surface); border-bottom:1px solid var(--border); padding:0.9rem 0; }
+    nav .container { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    nav a { color:var(--accent); text-decoration:none; font-weight:600; font-size:0.925rem; }
+    nav a:hover { text-decoration:underline; }
+    .nav-cta { background:var(--accent); color:#fff !important; padding:0.45rem 0.9rem; border-radius:6px; text-decoration:none !important; font-size:0.875rem; }
+    .nav-cta:hover { background:var(--accent-hover); }
+    main { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); margin:2rem auto; padding:2rem 2rem 2.5rem; }
+    @media (max-width:600px) { main { padding:1.25rem; margin:1rem auto; } }
+    h1 { font-size:clamp(1.75rem,4vw,2.25rem); margin:0 0 0.5rem; letter-spacing:-0.02em; }
+    .lead { color:var(--muted); margin:0 0 2rem; }
+    h2 { font-size:1.25rem; margin:2rem 0 0.75rem; padding-bottom:0.35rem; border-bottom:2px solid var(--accent-soft); color:var(--accent); }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; margin-bottom:0.5rem; font-size:0.95rem; }
+    th,td { text-align:left; padding:0.65rem 0.75rem; border:1px solid var(--border); }
+    th { background:var(--accent-soft); font-weight:600; }
+    tr:nth-child(even) td { background:#f8fafc; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:0.875em; background:var(--code-bg); padding:0.15rem 0.35rem; border-radius:4px; }
+    pre { background:#0f172a; color:#f8fafc; padding:1rem 1.25rem; border-radius:8px; overflow-x:auto; font-size:0.9rem; line-height:1.5; }
+    pre code { background:none; color:inherit; padding:0; }
+    blockquote { margin:1.5rem 0 0; padding:1rem 1.25rem; background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:0 8px 8px 0; color:#1e293b; }
+    .cta-box { margin:0 auto 3rem; background:var(--accent-soft); border:1px solid #bfdbfe; border-radius:var(--radius); padding:2rem; text-align:center; }
+    .cta-box h2 { border:none; margin:0 0 0.5rem; padding:0; color:var(--text); font-size:1.4rem; }
+    .cta-box p { color:var(--muted); max-width:560px; margin:0 auto 1.25rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:center; }
+    .btn { display:inline-block; background:var(--accent); color:#fff; font-weight:600; padding:0.8rem 1.5rem; border-radius:8px; text-decoration:none; }
+    .btn:hover { background:var(--accent-hover); }
+    .btn-sec { background:#fff; color:var(--text); border:1px solid var(--border); }
+    .btn-sec:hover { background:#f1f5f9; }
+    footer { text-align:center; color:var(--muted); font-size:0.875rem; padding-bottom:2.5rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="index.html">← Back to CS Guides</a>
+      <a class="nav-cta" href="https://pablomober.gumroad.com/l/wamgtl">All 4 Packs — $19</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <main>
+      <h1>Linux <code>chmod</code> &amp; <code>chown</code> Permissions Guide</h1>
+      <p class="lead">Stop guessing random numbers or running <code>chmod 777</code>. Here is how Linux file permissions actually work.</p>
+
+      <h2>The 3 Permission Bits &amp; Octal Math</h2>
+      <p>Every file has 3 groups: <strong>owner (u)</strong>, <strong>group (g)</strong>, and <strong>others (o)</strong>. Each group gets a sum of 3 bits:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Letter</th><th>Meaning</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td><code>r</code></td><td>Read (view file / list dir)</td><td><strong>4</strong></td></tr>
+            <tr><td><code>w</code></td><td>Write (edit file / add or delete inside dir)</td><td><strong>2</strong></td></tr>
+            <tr><td><code>x</code></td><td>Execute (run script/binary / enter dir with <code>cd</code>)</td><td><strong>1</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Example: <code>rwxr-xr-x</code> = <code>(4+2+1)(4+0+1)(4+0+1)</code> = <strong><code>755</code></strong>.</p>
+
+      <h2>Common Modes You Actually Use</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Command</th><th>Symbolic</th><th>When to use</th></tr></thead>
+          <tbody>
+            <tr><td><code>chmod 644 file.txt</code></td><td><code>rw-r--r--</code></td><td>Normal documents, configs, static web files</td></tr>
+            <tr><td><code>chmod 755 script.sh</code></td><td><code>rwxr-xr-x</code></td><td>Executable scripts and shared directories</td></tr>
+            <tr><td><code>chmod 600 ~/.ssh/id_ed25519</code></td><td><code>rw-------</code></td><td>Private SSH keys, <code>.env</code> secrets</td></tr>
+            <tr><td><code>chmod 700 ~/.ssh</code></td><td><code>rwx------</code></td><td>Private directories only you can enter</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Symbolic Shortcuts &amp; Ownership</h2>
+      <pre><code>chmod +x deploy.sh           # make a script executable for everyone
+chmod u+rw,go-rwx secret.env # readable/writable by owner only
+chmod -R 755 public/         # apply recursively to a folder
+chown alice:devs app.py      # change owner to alice and group to devs</code></pre>
+
+      <blockquote>
+        <strong>Never fix permission errors with <code>chmod 777</code>:</strong> it gives every user on the system full read, write, and execute access. Use the minimum permission the process actually needs.
+      </blockquote>
+    </main>
+
+    <div class="cta-box">
+      <h2>Want the complete Linux CLI, Git, SQL &amp; Big-O pack?</h2>
+      <p>Get all 4 printable cheat sheets in one 9-page PDF, or unlock all 4 CS &amp; Junior Dev packs together and save over 50%.</p>
+      <div class="actions">
+        <a class="btn" href="https://pablomober.gumroad.com/l/wamgtl">Complete Bundle (4 Packs) — $19</a>
+        <a class="btn btn-sec" href="https://pablomober.gumroad.com/l/tbhscx">Cheat Sheet Pack — $5+</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p><a href="index.html" style="color:inherit;">Home</a> · <a href="git-cheat-sheet.html" style="color:inherit;">Git</a> · <a href="sql-joins-explained.html" style="color:inherit;">SQL Joins</a> · <a href="big-o-cheatsheet.html" style="color:inherit;">Big-O</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The CS Student Cheat Sheet Pack — Git, SQL, Linux CLI &amp; Big-O</title>
-  <meta name="description" content="A clean, printable 9-page PDF cheat sheet pack for computer science students and junior developers covering Git, SQL, Linux CLI, and Big-O &amp; Data Structures.">
-  <meta property="og:title" content="The CS Student Cheat Sheet Pack">
-  <meta property="og:description" content="Stop googling the same commands every week. Printable 9-page PDF covering Git, SQL, Linux CLI, and Big-O &amp; Data Structures.">
+  <title>CS Student &amp; Junior Dev Guides, Templates &amp; Free Cheat Sheets</title>
+  <meta name="description" content="Practical PDFs, Notion/Sheets templates, and 6 free online guides for CS students and junior developers: Git, SQL, Linux, Big-O, REST APIs, System Design, and Interviews.">
+  <meta property="og:title" content="The Complete CS Student &amp; Junior Dev Hub">
+  <meta property="og:description" content="6 free online reference guides plus 4 concise digital packs (and a Complete Bundle at over 50% off).">
   <meta property="og:type" content="website">
   <style>
     :root {
@@ -29,15 +29,11 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 4rem 0 3.5rem;
+      padding: 4rem 0 3.25rem;
       text-align: center;
     }
     .badge {
@@ -51,222 +47,167 @@
       margin-bottom: 1rem;
       letter-spacing: 0.02em;
     }
-    h1 {
-      font-size: clamp(2rem, 5vw, 2.75rem);
-      line-height: 1.15;
-      margin: 0 0 1rem;
-      letter-spacing: -0.025em;
-    }
-    .subtitle {
-      font-size: 1.125rem;
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto 2rem;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      justify-content: center;
-      align-items: center;
-    }
+    h1 { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.15; margin: 0 0 1rem; letter-spacing: -0.025em; }
+    .subtitle { font-size: 1.125rem; color: var(--muted); max-width: 640px; margin: 0 auto 2rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; align-items: center; }
     .btn {
       display: inline-block;
       font-weight: 600;
-      font-size: 1rem;
-      padding: 0.85rem 1.6rem;
+      font-size: 0.95rem;
+      padding: 0.8rem 1.45rem;
       border-radius: 8px;
       text-decoration: none;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover {
-      border-color: #cbd5e1;
-      background: #f1f5f9;
-    }
-    .meta-note {
-      margin-top: 1rem;
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-    section {
-      padding: 3.5rem 0;
-    }
-    h2 {
-      font-size: 1.625rem;
-      margin: 0 0 0.5rem;
-      letter-spacing: -0.015em;
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: #cbd5e1; background: #f1f5f9; }
+    .meta-note { margin-top: 1rem; font-size: 0.875rem; color: var(--muted); }
+    section { padding: 3rem 0 0; }
+    h2 { font-size: 1.6rem; margin: 0 0 0.4rem; letter-spacing: -0.015em; text-align: center; }
+    .section-lead { text-align: center; color: var(--muted); margin: 0 auto 2rem; max-width: 580px; }
+    .bundle-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1px solid #93c5fd;
+      border-radius: var(--radius);
+      padding: 2rem;
       text-align: center;
+      margin-top: 2.5rem;
     }
-    .section-lead {
-      text-align: center;
-      color: var(--muted);
-      margin: 0 auto 2.25rem;
-      max-width: 560px;
-    }
+    .bundle-box h2 { margin-bottom: 0.4rem; color: #0f172a; }
+    .bundle-box p { color: #334155; max-width: 620px; margin: 0 auto 1.25rem; }
+    .price-tag { font-weight: 700; color: var(--accent); }
+    .strike { text-decoration: line-through; color: #64748b; font-weight: 400; margin-right: 0.35rem; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.15rem;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.5rem;
-    }
-    .card h3 {
-      margin: 0 0 0.5rem;
-      font-size: 1.15rem;
-      color: var(--accent);
-    }
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .free-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2rem;
+      padding: 1.4rem;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.25rem;
+      flex-direction: column;
     }
-    .free-box h2 {
-      text-align: left;
-      font-size: 1.35rem;
-      margin-bottom: 0.35rem;
-    }
-    .free-box p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 500px;
-    }
+    .card h3 { margin: 0 0 0.45rem; font-size: 1.1rem; color: var(--accent); }
+    .card p { margin: 0 0 1rem; color: var(--muted); font-size: 0.93rem; flex: 1; }
+    .card .meta { font-size: 0.85rem; color: var(--text); font-weight: 600; margin-bottom: 0.75rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85em; background: #f1f5f9; padding: 0.1rem 0.3rem; border-radius: 4px; }
     .cta-bottom {
       background: var(--accent-soft);
       border: 1px solid #bfdbfe;
       border-radius: var(--radius);
-      padding: 2.75rem 1.5rem;
+      padding: 2.5rem 1.5rem;
       text-align: center;
-      margin-bottom: 3rem;
+      margin: 3rem 0;
     }
-    .cta-bottom h2 {
-      margin-bottom: 0.5rem;
-    }
-    .cta-bottom p {
-      color: var(--muted);
-      max-width: 520px;
-      margin: 0 auto 1.5rem;
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.875rem;
-    }
+    .cta-bottom p { color: var(--muted); max-width: 540px; margin: 0 auto 1.4rem; }
+    footer { border-top: 1px solid var(--border); padding: 1.75rem 0; text-align: center; color: var(--muted); font-size: 0.875rem; }
   </style>
 </head>
 <body>
   <header>
     <div class="container">
-      <span class="badge">9-Page Printable PDF · Instant Download</span>
-      <h1>The CS Student Cheat Sheet Pack</h1>
-      <p class="subtitle">Stop googling the same commands every week. Clean, scannable reference tables for Git, SQL, Linux CLI, and Big-O &amp; Data Structures — built for CS students and junior developers.</p>
+      <span class="badge">6 Free Guides · 4 Digital Packs · Instant Downloads</span>
+      <h1>The CS Student &amp; Junior Dev Hub</h1>
+      <p class="subtitle">Stop wasting hours googling the same commands, SQL joins, and interview patterns. Practical reference sheets, Notion/Sheets templates, and backend guides built for CS students and junior engineers.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="https://pablomober.gumroad.com/l/tbhscx">Get the 4-in-1 PDF Pack — $7</a>
-        <a class="btn btn-secondary" href="git-cheat-sheet.html">Read the Free Git Cheat Sheet</a>
+        <a class="btn btn-primary" href="https://pablomober.gumroad.com/l/wamgtl">Get All 4 Packs — $19 (Save $20)</a>
+        <a class="btn btn-secondary" href="#free-guides">Browse 6 Free Guides</a>
       </div>
-      <p class="meta-note">Instant access via Gumroad · Keep it beside your editor or print it out</p>
+      <p class="meta-note">Instant downloads via Gumroad · Zero bloated fluff</p>
     </div>
   </header>
 
   <main class="container">
-    <section>
-      <h2>What's inside the 9-page printable PDF</h2>
-      <p class="section-lead">Four essential references organized into clean tables so you can find the exact command, query, or complexity in seconds.</p>
+    <div class="bundle-box">
+      <h2>Best Value: The Complete CS Student &amp; Junior Dev Bundle</h2>
+      <p>Get all 4 digital packs together — Cheat Sheets PDF, Technical Interview Guide, CS Student System &amp; 4 Notion/Sheets Templates, and System Design &amp; Backend Basics.</p>
+      <p style="font-size: 1.1rem; margin-bottom: 1.25rem;"><span class="strike">$39 value</span> <span class="price-tag">$19</span></p>
+      <a class="btn btn-primary" href="https://pablomober.gumroad.com/l/wamgtl">Unlock the Complete Bundle →</a>
+    </div>
+
+    <section id="products">
+      <h2>Individual Digital Packs</h2>
+      <p class="section-lead">Pick only the guide you need right now, or grab all 4 in the bundle above.</p>
       <div class="grid">
         <article class="card">
-          <h3>1. Git Cheat Sheet</h3>
-          <p>Setup, daily workflow, branching, merge vs. rebase, undoing mistakes safely (<code>restore</code>, <code>reset</code>, <code>revert</code>, <code>stash</code>), inspecting history with <code>log</code> and <code>reflog</code>, plus <code>bisect</code>.</p>
+          <h3>1. The CS Student Cheat Sheet Pack</h3>
+          <p>9-page printable PDF covering <strong>Git, SQL, Linux CLI, and Big-O &amp; Data Structures</strong> in clean, scannable tables.</p>
+          <div class="meta">PDF · $5+ (suggested $7)</div>
+          <a class="btn btn-primary" href="https://pablomober.gumroad.com/l/tbhscx">Get Cheat Sheet Pack →</a>
         </article>
         <article class="card">
-          <h3>2. SQL Cheat Sheet</h3>
-          <p>Querying and execution order, all join types, modifying data (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>), schema design &amp; indexes, CTEs, window functions, and <code>EXPLAIN</code> / <code>NULL</code> tips.</p>
+          <h3>2. Junior Technical Interview Guide</h3>
+          <p>10-page PDF with <strong>12 verified Python solutions</strong> across 6 core patterns, STAR behavioral prep, and a 4-week study plan.</p>
+          <div class="meta">PDF · $7+ (suggested $9)</div>
+          <a class="btn btn-primary" href="https://pablomober.gumroad.com/l/gcyixz">Get Interview Guide →</a>
         </article>
         <article class="card">
-          <h3>3. Linux CLI Cheat Sheet</h3>
-          <p>Navigation &amp; files, text processing (<code>grep</code>, <code>sed</code>, <code>awk</code>, <code>sort</code>, <code>cut</code>), permissions (<code>chmod</code>, <code>chown</code>), processes &amp; system stats, networking (<code>curl</code>, <code>ssh</code>, <code>scp</code>, <code>rsync</code>), and shell tricks.</p>
+          <h3>3. CS Student System &amp; Portfolio Playbook</h3>
+          <p>6-page PDF playbook plus <strong>4 Notion/Google Sheets/Excel CSV templates</strong>: Courses, Portfolio, Spaced-Repetition, and Internships.</p>
+          <div class="meta">ZIP (PDF + 4 CSVs) · $9+ (suggested $12)</div>
+          <a class="btn btn-primary" href="https://pablomober.gumroad.com/l/wfpzd">Get Student System →</a>
         </article>
         <article class="card">
-          <h3>4. Big-O &amp; Data Structures</h3>
-          <p>Complexity classes from O(1) to O(n!), data structure time-complexity table, sorting algorithm comparison (time, space, stability), and core interview patterns.</p>
+          <h3>4. System Design &amp; Backend Basics</h3>
+          <p>10-page PDF covering <strong>HTTP/REST, DB indexes, N+1, caching, auth/security, Docker/CI</strong>, plus URL Shortener &amp; Rate Limiter designs.</p>
+          <div class="meta">PDF · $9+ (suggested $11)</div>
+          <a class="btn btn-primary" href="https://pablomober.gumroad.com/l/hygzdp">Get Backend Guide →</a>
         </article>
       </div>
     </section>
 
-    <section style="padding-top: 0;">
-      <h2 style="margin-bottom: 0.5rem;">Free Resources</h2>
-      <p class="section-lead">Preview the quality before buying with our free online reference guides.</p>
+    <section id="free-guides">
+      <h2>6 Free Online Reference Guides</h2>
+      <p class="section-lead">Bookmark them, share them with classmates, and preview our quality before buying anything.</p>
       <div class="grid">
         <article class="card">
-          <h3>Free Git Cheat Sheet</h3>
-          <p>Setup, daily workflow, branching, undoing mistakes safely, <code>reflog</code>, and <code>bisect</code> in one clean page.</p>
-          <p style="margin-top: 1rem;"><a class="btn btn-secondary" href="git-cheat-sheet.html">Open Free Git Sheet →</a></p>
+          <h3>Git Cheat Sheet</h3>
+          <p>Setup, daily workflow, branching, undoing mistakes safely, <code>reflog</code>, and <code>bisect</code>.</p>
+          <a class="btn btn-secondary" href="git-cheat-sheet.html">Read Free Guide →</a>
         </article>
         <article class="card">
           <h3>SQL Joins &amp; Execution Order</h3>
-          <p>Understand the exact order SQL evaluates queries and how all 5 join types behave with a concrete example.</p>
-          <p style="margin-top: 1rem;"><a class="btn btn-secondary" href="sql-joins-explained.html">Open Free SQL Guide →</a></p>
-        </article>
-      </div>
-    </section>
-
-    <section style="padding-top: 0;">
-      <h2 style="margin-bottom: 0.5rem;">Digital Guides &amp; Packs</h2>
-      <p class="section-lead">Concise, printable PDFs built for CS students and junior developers.</p>
-      <div class="grid">
-        <article class="card">
-          <h3>The CS Student Cheat Sheet Pack</h3>
-          <p>9-page printable PDF covering Git, SQL, Linux CLI, and Big-O &amp; Data Structures. Instant download — <strong>$5+</strong> (suggested $7).</p>
-          <p style="margin-top: 1rem;"><a class="btn btn-primary" href="https://pablomober.gumroad.com/l/tbhscx">Get the Cheat Sheet Pack →</a></p>
+          <p>How SQL evaluates queries and how all 5 join types behave with a concrete example.</p>
+          <a class="btn btn-secondary" href="sql-joins-explained.html">Read Free Guide →</a>
         </article>
         <article class="card">
-          <h3>Junior Technical Interview Guide</h3>
-          <p>10-page PDF with 12 verified Python solutions across 6 core patterns, STAR behavioral guide, and a 4-week prep plan — <strong>$7+</strong> (suggested $9).</p>
-          <p style="margin-top: 1rem;"><a class="btn btn-primary" href="https://pablomober.gumroad.com/l/gcyixz">Get the Interview Guide →</a></p>
+          <h3>Linux Permissions (chmod/chown)</h3>
+          <p>Octal math (<code>r=4, w=2, x=1</code>), common modes (<code>755</code>, <code>644</code>, <code>600</code>), and safe ownership commands.</p>
+          <a class="btn btn-secondary" href="linux-permissions-guide.html">Read Free Guide →</a>
+        </article>
+        <article class="card">
+          <h3>Big-O with Python Examples</h3>
+          <p>Constant, log, linear, linearithmic, and quadratic complexity explained with short snippets.</p>
+          <a class="btn btn-secondary" href="big-o-cheatsheet.html">Read Free Guide →</a>
+        </article>
+        <article class="card">
+          <h3>HTTP Status Codes &amp; REST</h3>
+          <p>HTTP methods, idempotency, and essential 2xx/3xx/4xx/5xx codes (including <code>401</code> vs <code>403</code>).</p>
+          <a class="btn btn-secondary" href="http-status-codes-rest.html">Read Free Guide →</a>
+        </article>
+        <article class="card">
+          <h3>Portfolio &amp; Resume Checklist</h3>
+          <p>Recruiter-ready GitHub READMEs, Google XYZ bullets, and internship tracking basics.</p>
+          <a class="btn btn-secondary" href="cs-internship-resume-checklist.html">Read Free Guide →</a>
         </article>
       </div>
     </section>
 
     <div class="cta-bottom">
-      <h2>Ready to save hours every semester?</h2>
-      <p>Grab the complete 4-in-1 PDF pack (Git, SQL, Linux CLI, and Big-O &amp; Data Structures) or prep for interviews with 12 verified Python solutions.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://pablomober.gumroad.com/l/tbhscx">Cheat Sheet Pack — $5+</a>
-        <a class="btn btn-secondary" href="https://pablomober.gumroad.com/l/gcyixz">Interview Guide — $7+</a>
-      </div>
+      <h2>Save hours every semester and interview cycle</h2>
+      <p>Grab all 4 digital packs in one instant download for $19 — over 50% off buying them separately.</p>
+      <a class="btn btn-primary" href="https://pablomober.gumroad.com/l/wamgtl">Get the Complete Bundle — $19</a>
     </div>
   </main>
 
   <footer>
     <div class="container">
-      <p>Made for CS students &amp; junior developers · <a href="git-cheat-sheet.html" style="color: inherit;">Free Git Cheat Sheet</a> · <a href="sql-joins-explained.html" style="color: inherit;">Free SQL Guide</a> · <a href="https://pablomober.gumroad.com/l/tbhscx" style="color: inherit;">Cheat Sheet Pack</a> · <a href="https://pablomober.gumroad.com/l/gcyixz" style="color: inherit;">Interview Guide</a></p>
+      <p>Built for CS students &amp; junior developers · <a href="git-cheat-sheet.html" style="color:inherit;">Git</a> · <a href="sql-joins-explained.html" style="color:inherit;">SQL</a> · <a href="linux-permissions-guide.html" style="color:inherit;">Linux</a> · <a href="big-o-cheatsheet.html" style="color:inherit;">Big-O</a> · <a href="http-status-codes-rest.html" style="color:inherit;">REST</a> · <a href="cs-internship-resume-checklist.html" style="color:inherit;">Resume</a></p>
     </div>
   </footer>
 </body>
